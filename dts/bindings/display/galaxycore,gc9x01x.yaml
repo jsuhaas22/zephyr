@@ -141,3 +141,7 @@ properties:
       0x34
     ]
     description: Framerate register value
+
+  mipi-max-frequency:
+    type: int
+    required: false
