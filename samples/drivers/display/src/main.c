@@ -224,6 +224,8 @@ int main(void)
 	fill_buffer fill_buffer_fnc = NULL;
 	int ret;
 
+	const struct device *spi_dev;
+
 	display_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
 	if (!device_is_ready(display_dev)) {
 		LOG_ERR("Device %s not found. Aborting sample.",
@@ -245,6 +247,9 @@ int main(void)
 		rect_w = 2;
 		rect_h = 1;
 	}
+
+	printk("%d %d %d %d\n", capabilities.x_resolution,
+	       capabilities.y_resolution, rect_h, rect_w);
 
 	if ((capabilities.x_resolution < 3 * rect_w) ||
 	    (capabilities.y_resolution < 3 * rect_h) ||
@@ -441,6 +446,7 @@ int main(void)
 	LOG_INF("Display starts");
 	while (1) {
 		fill_buffer_fnc(BOTTOM_LEFT, grey_count, buf, buf_size);
+		//		printk("calling display_write %d\n", grey_count);
 		ret = display_write(display_dev, x, y, &buf_desc, buf);
 		if (ret < 0) {
 			LOG_ERR("Failed to write to display (error %d)", ret);

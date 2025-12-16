@@ -1,0 +1,18 @@
+/*
+ * Copyright (c) 2020 Intel Corporation
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	spibb0: spi1 {
+		compatible = "zephyr,spi-bitbang";
+		status = "okay";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		clk-gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+		mosi-gpios = <&gpioa 7 GPIO_ACTIVE_HIGH>;
+		miso-gpios = <&gpioa 6 0>;
+		cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+	};
+};

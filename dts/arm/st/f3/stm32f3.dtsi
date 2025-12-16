@@ -243,7 +243,7 @@
 			reg = <0x40013000 0x400>;
 			clocks = <&rcc STM32_CLOCK(APB2, 12)>;
 			interrupts = <35 5>;
-			status = "disabled";
+			status = "okay";
 		};
 
 		dac1: dac@40007400 {

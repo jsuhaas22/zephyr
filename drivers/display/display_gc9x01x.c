@@ -521,10 +521,13 @@ static int gc9x01x_write(const struct device *dev, const uint16_t x, const uint1
 		 "Input buffer too small");
 
 	LOG_DBG("Writing %dx%d (w,h) @ %dx%d (x,y)", desc->width, desc->height, x, y);
+	printk("Writing %dx%d (w,h) @ %dx%d (x,y)\n", desc->width, desc->height, x, y);
 	ret = gc9x01x_set_mem_area(dev, x, y, desc->width, desc->height);
 	if (ret < 0) {
+		//		printk("We are inside the condition\n");
 		return ret;
 	}
+		printk("We are outside the condiiton\n");
 
 	if (desc->pitch > desc->width) {
 		write_h = 1U;
@@ -545,8 +548,10 @@ static int gc9x01x_write(const struct device *dev, const uint16_t x, const uint1
 
 	ret = gc9x01x_transmit(dev, GC9X01X_CMD_MEMWR, NULL, 0);
 	if (ret < 0) {
+		//		printk("We are inside condition 2\n");
 		return ret;
 	}
+	//	printk("We are outside condition 2\n");
 
 	for (write_cnt = 0U; write_cnt < nbr_of_writes; ++write_cnt) {
 		ret = mipi_dbi_write_display(config->mipi_dev,
@@ -555,9 +560,10 @@ static int gc9x01x_write(const struct device *dev, const uint16_t x, const uint1
 					     &mipi_desc,
 					     data->pixel_format);
 		if (ret < 0) {
+			//			printk("We are inside condition 3\n");
 			return ret;
 		}
-
+		//		printk("We are outside condition 3\n");
 		write_data_start += desc->pitch * data->bytes_per_pixel;
 	}
 
@@ -577,9 +583,11 @@ static void gc9x01x_get_capabilities(const struct device *dev,
 
 	if (data->orientation == DISPLAY_ORIENTATION_NORMAL ||
 	    data->orientation == DISPLAY_ORIENTATION_ROTATED_180) {
+		printk("if condition passed\n");
 		capabilities->x_resolution = config->x_resolution;
 		capabilities->y_resolution = config->y_resolution;
 	} else {
+		printk("if condition failed\n");
 		capabilities->x_resolution = config->y_resolution;
 		capabilities->y_resolution = config->x_resolution;
 	}

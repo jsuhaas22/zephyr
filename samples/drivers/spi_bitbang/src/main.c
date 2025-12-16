@@ -137,7 +137,7 @@ int main(void)
 	 * locate on a scope/analyzer, the longer delay at the end helps discern
 	 * where the pattern repeats.
 	 */
-	while (1) {
+	/*	while (1) {
 		test_basic_write_9bit_words(dev, &cs_ctrl);
 		k_sleep(K_MSEC(200));
 
@@ -146,6 +146,9 @@ int main(void)
 
 		test_8bit_xfer(dev, &cs_ctrl);
 		k_sleep(K_MSEC(1000));
-	}
+		} */
+
+	
+	
 	return 0;
 }
