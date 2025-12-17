@@ -17,9 +17,9 @@
     chosen {
 	    zephyr,display = &gc9x01x_lcd;
     };
-
-	
-    my_mipi_dbi0: mipi-dbi {
+//    };
+    //    my_mipi_dbi0: mipi-dbi {
+/*    &spi1 {
 	    compatible = "zephyr,mipi-dbi-spi";
 	    dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
 	    reset-gpios = <&gpioa 9 GPIO_ACTIVE_LOW>;
@@ -47,4 +47,30 @@
 &spi1 {
 	status = "okay";
 	cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+};*/
 };
+
+&spi1 {
+    status = "okay";
+//    compatible = "st,stm32-spi";
+//    pinctrl-0 = <&spi1_default>;
+//    pinctrl-1 = <&spi4_sleep>;
+//    pinctrl-names = "default"; //, "sleep";
+    cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+
+    gc9x01x_lcd: gc9x01x_lcd@0 {
+        compatible = "galaxycore,gc9x01x";
+        status = "okay";
+        spi-max-frequency = <8000000>;
+        reg = <0>;
+        width = <240>;
+        height = <240>;
+        bl-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>; // Backlight not supported on DK. Must connect to 3V3 directly!
+        reset-gpios = <&gpioa 9 GPIO_ACTIVE_HIGH>;
+        dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+    };  
+};
+
