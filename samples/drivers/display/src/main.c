@@ -13,10 +13,14 @@ LOG_MODULE_REGISTER(sample, LOG_LEVEL_INF);
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/display.h>
+#include <zephyr/drivers/gpio.h>
 
 #ifdef CONFIG_ARCH_POSIX
 #include "posix_board_if.h"
 #endif
+
+#define BL_NODE DT_ALIAS(bl_gpio)
+static const struct gpio_dt_spec blgpio = GPIO_DT_SPEC_GET(BL_NODE, gpios);
 
 enum corner {
 	TOP_LEFT,
@@ -444,6 +448,11 @@ int main(void)
 	y = capabilities.y_resolution - rect_h;
 
 	LOG_INF("Display starts");
+	ret = gpio_pin_configure_dt(&blgpio, GPIO_OUTPUT_ACTIVE);
+	if (ret < 0) {
+		return 0;
+	}
+
 	while (1) {
 		fill_buffer_fnc(BOTTOM_LEFT, grey_count, buf, buf_size);
 		//		printk("calling display_write %d\n", grey_count);

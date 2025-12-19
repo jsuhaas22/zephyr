@@ -73,11 +73,17 @@
 			gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
 			zephyr,code = <INPUT_KEY_0>;
 		};
+
+		bl_gpio: bl-gpio {
+			gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>;
+			status = "okay";
+		};
 	};
 
 	aliases {
 		led0 = &green_led_6;
 		led1 = &green_led_7;
+		bl-gpio = &bl_gpio;
 		sw0 = &user_button;
 		magn0 = &lsm303dlhc_magn;
 		watchdog0 = &iwdg;

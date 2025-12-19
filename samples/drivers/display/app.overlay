@@ -52,7 +52,7 @@
 
 &spi1 {
     status = "okay";
-//    compatible = "st,stm32-spi";
+    compatible = "st,stm32-spi";
 //    pinctrl-0 = <&spi1_default>;
 //    pinctrl-1 = <&spi4_sleep>;
 //    pinctrl-names = "default"; //, "sleep";
@@ -68,9 +68,11 @@
         reg = <0>;
         width = <240>;
         height = <240>;
-        bl-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>; // Backlight not supported on DK. Must connect to 3V3 directly!
+//        bl-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>; // Backlight not supported on DK. Must connect to 3V3 directly!
         reset-gpios = <&gpioa 9 GPIO_ACTIVE_HIGH>;
-        dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
-    };  
+	//        dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+	cmd-data-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+	pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;		    
+    };
 };
 

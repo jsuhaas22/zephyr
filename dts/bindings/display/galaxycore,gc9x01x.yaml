@@ -3,46 +3,58 @@
 # Copyright (c) 2023 Martin Kiepfer <mrmarteng@teleschirm.org>
 # SPDX-License-Identifier: Apache-2.0
 
-title: |
-  Galaxycore GC9X01X display driver
-
 description: |
+  GC9X01X display driver.
+
   This driver implements support for various GC9X01X graphics
   controllers and different display sizes. It has been validated
   for following controllers:
-   - GC9101A: (Waveshare 240x240, 1.28inch round lcd display 240x240
-     with 65k colors)
+   - GC9101A: (Waveshare 240x240, 1.28inch round lcd display 240x240)
 
   Here is an example to define a display interface:
 
-  / {
-      my_mipi_dbi {
-          compatible = "zephyr,mipi-dbi-spi";
-          status = "okay";
-          #address-cells = <1>;
-          #size-cells = <0>;
-          spi-dev = <&spi2>;
-          dc-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
-          reset-gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
-
-          gc9x01x_lcd: gc9x01x_lcd@0 {
-              compatible = "galaxycore,gc9x01x";
-              reg = <0>;
-              mipi-max-frequency = <DT_FREQ_M(100)>;
-              pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
-              width = <240>;
-              height = <240>;
-              display-inversion;
-          };
-      };
+  &spi2 {
+    gc9a01a_lcd: gc9a01a_lcd@0 {
+      compatible = "galaxycore,gc9x01x";
+      reg = <0>;
+      spi-max-frequency = <100000000>;
+      cmd-data-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+      reset-gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
+      pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
+      width = <240>;
+      height = <240>;
+    };
   };
 
 
 compatible: "galaxycore,gc9x01x"
 
-include: [mipi-dbi-spi-device.yaml, display-controller.yaml, lcd-controller.yaml]
+include: [spi-device.yaml, display-controller.yaml, lcd-controller.yaml]
 
 properties:
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      RESET pin of the GC9X01X.
+      If connected directly the MCU pin should be configured
+      as active low.
+
+  bl-gpios:
+    type: phandle-array
+    required: false
+    description: |
+      RESET pin of the GC9X01X.
+      If connected directly the MCU pin should be configured
+      as active low.
+
+  cmd-data-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Data/Command pin of the GC9X01X is to be configured
+      high(1) for data, low(0) for command.
+
   orientation:
     type: string
     default: "normal"
@@ -141,7 +153,3 @@ properties:
       0x34
     ]
     description: Framerate register value
-
-  mipi-max-frequency:
-    type: int
-    required: false
