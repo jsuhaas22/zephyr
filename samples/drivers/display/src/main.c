@@ -14,6 +14,8 @@ LOG_MODULE_REGISTER(sample, LOG_LEVEL_INF);
 #include <zephyr/device.h>
 #include <zephyr/drivers/display.h>
 
+#include <zephyr/drivers/gpio.h>
+
 #ifdef CONFIG_ARCH_POSIX
 #include "posix_board_if.h"
 #endif
@@ -234,6 +236,11 @@ int main(void)
 		return 0;
 #endif
 	}
+
+	/* delete later */
+	const struct device *blgpio = DEVICE_DT_GET(DT_NODELABEL(gpioc));
+	gpio_pin_configure(blgpio, 7, GPIO_OUTPUT_ACTIVE);
+	/* delete later */
 
 	LOG_INF("Display sample for %s", display_dev->name);
 	display_get_capabilities(display_dev, &capabilities);

@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) 2021 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/display/panel.h>
+ 
+/ {
+	chosen {
+		zephyr,display = &gc9x01x_lcd;
+	};
+
+
+	mipi_dbi: mipi-dbi-spi  {
+		compatible = "zephyr,mipi-dbi-spi";
+		status = "okay";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		spi-dev = <&spi1>;
+		dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpioa 9 GPIO_ACTIVE_LOW>;
+
+		gc9x01x_lcd: gc9x01x_lcd@0 {
+			compatible = "galaxycore,gc9x01x";
+			reg = <0>;
+			mipi-max-frequency = <DT_FREQ_M(1)>;
+			pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
+			width = <240>;
+			height = <240>;
+			display-inversion;
+			status = "okay";
+		};
+	};
+};
+
+&spi1 {
+	status = "okay";
+	cs-gpios = <&gpiob 6 GPIO_ACTIVE_LOW>;
+};
+
